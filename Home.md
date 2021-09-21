@@ -4,6 +4,6 @@ This project is intended to implement a generic emulator suite where a specific 
 
 The following architectures are on the wish list:
 
-* The Seiko UC 2000 wrist watch computer
+* [The Seiko UC 2000 wrist watch computer](https://github.com/Peterwerno/JEmu/wiki/Seiko-UC-2000)
 * The Commodore C64
 * The Triumph Adler Alphatronic PC
