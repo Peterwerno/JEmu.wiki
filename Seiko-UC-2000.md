@@ -9,3 +9,4 @@ http://www.sigma957.org/
 which unfortunately has been taken offline now.
 
 Here is some early screenshot of the emulator for the UC 2000:
+![UC 2000 emulator screenshot](https://user-images.githubusercontent.com/90000748/134238359-8537e12d-7e7c-46ea-983f-5519b39deb67.png)
