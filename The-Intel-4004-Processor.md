@@ -6,3 +6,4 @@ http://bitsavers.trailing-edge.com/components/intel/MCS4/MCS-4_Assembly_Language
 
 http://datasheets.chipdb.org/Intel/MCS-4/datashts/intel-4004.pdf
 
+For this processor, I had to add the generic bit size to allow 4-bit memory. Also, some of the concepts such as the RAM status flags need to be embedded into the system.
