@@ -5,7 +5,7 @@ This project is intended to implement a generic emulator suite where a specific 
 The following CPUs are on the wish list:
 * Zilog Z80
 * MOS 6502 and derived versions of it
-* Intel 4004
+* [Intel 4004](https://github.com/Peterwerno/JEmu/wiki/The-Intel-4004-Processor)
 * The processor built into [the Seiko UC 2000 wrist watch computer](https://github.com/Peterwerno/JEmu/wiki/Seiko-UC-2000) 
 
 The following architectures are on the wish list:
