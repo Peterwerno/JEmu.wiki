@@ -17,6 +17,7 @@ JEmu is an emulator suite for retro hardware, written in Java. Each machine is b
 | Commodore 64 (+ 1541 drive) | 1982 | 6510 (+ 6502) | `org.jemu.micro.c64`, `c1541` | [c64](https://jemu.org/c64/) |
 | Vectrex | 1982 | Motorola 6809 | `org.jemu.micro.vectrex` | [vectrex](https://jemu.org/vectrex/) |
 | Sega Master System | 1986 | Z80 | `org.jemu.micro.sms` | [sms](https://jemu.org/sms/) |
+| Nintendo Entertainment System | 1983/1985 | Ricoh 2A03 (6502) | `org.jemu.micro.nes` | [nes](https://jemu.org/nes/) |
 | CP/M machine | – | Z80 | `org.jemu.micro.z80.cpm` | – |
 
 All of them are started from the window `org.jemu.JEmu` (or directly: `JEmu c64`, `JEmu --list`).
@@ -27,7 +28,7 @@ All of them are started from the window `org.jemu.JEmu` (or directly: `JEmu c64`
 |---|---|---|
 | Zilog Z80 | `z80.Z80` | ZEXDOC and ZEXALL |
 | Intel 8080 | `i8080.I8080` | TST8080, 8080PRE, CPUTEST, 8080EXM |
-| MOS 6502 / 6510 | `mos6502.MOS6502`, `MOS6510` | Klaus Dormann's functional test, Tom Harte's single-step tests (every bus cycle) |
+| MOS 6502 / 6510 / 2A03 | `mos6502.MOS6502`, `MOS6510` | Klaus Dormann's functional test, Tom Harte's single-step tests (every bus cycle); as the NES's 2A03 blargg's CPU tests |
 | Motorola 6809 | `m6809.M6809` | differential test against another emulator (~290 000 random instructions) |
 | [Intel 4004](The-Intel-4004-Processor) | `i4004.Intel4004` | the Busicom's original program |
 | [UC-2000 CPU](Seiko-UC-2000) | `uc2000.UC2000Cpu` | the watch's original firmware, compared with Emulator2000 |
@@ -44,4 +45,4 @@ All of them are started from the window `org.jemu.JEmu` (or directly: `JEmu c64`
 
 ## Still on the wish list
 
-The NES, the Game Boy, the Atari 2600, pocket computers of the 80s (Sharp, Casio, Canon, Epson), the Apple II, a 68000 core with the Atari ST, the Macintosh and the Amiga, and the Triumph-Adler Alphatronic PC.
+The Game Boy, the Atari 2600, pocket computers of the 80s (Sharp, Casio, Canon, Epson), the Apple II, a 68000 core with the Atari ST, the Macintosh and the Amiga, and the Triumph-Adler Alphatronic PC.

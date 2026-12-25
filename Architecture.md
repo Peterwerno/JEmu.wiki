@@ -10,7 +10,7 @@ Everything lives under `org.jemu`. `org.jemu.JEmu` is the start window; `org.jem
 | Tools per processor | `*.tools` – assembler, disassembler, the `CpuView` for the debugger |
 | Shared chips | `via` (6522 VIA), `ay` (AY-3-8912) |
 | Shared infrastructure | `asm` (assembler engine), `debug` (debugger, symbol tables, debugger window) |
-| Machines | `uc2000`, `busicom`, `altair`, `zx81`, `spectrum`, `kim1`, `c64`, `c1541`, `vectrex`, `sms`, `z80.cpm` – each with a `ui` subpackage for its window |
+| Machines | `uc2000`, `busicom`, `altair`, `zx81`, `spectrum`, `kim1`, `c64`, `c1541`, `vectrex`, `sms`, `nes`, `z80.cpm` – each with a `ui` subpackage for its window |
 
 The README has a table of the classes in each package.
 
@@ -34,7 +34,7 @@ public interface Z80Bus {
 There are two ways the timing works:
 
 * **Per instruction** – the Z80, the 8080, the 4004 and the UC-2000 CPU execute one instruction and return how many clock cycles it took (`runNextOpCode()`); the machine then advances its other chips by that many cycles. Where the exact moment inside an instruction matters (the Spectrum's contended memory, the ZX81's video), the machine works it out from the core's cycle counter.
-* **Per bus cycle** – the 6502 and the 6809 make exactly one bus call per clock cycle (dummy reads and idle cycles included). The machine clocks its chips inside `read`/`write`, so the VIC-II can stall the 6510 in the middle of an instruction and the 6522 runs in step with the CPU.
+* **Per bus cycle** – the 6502 and the 6809 make exactly one bus call per clock cycle (dummy reads and idle cycles included). The machine clocks its chips inside `read`/`write`, so the VIC-II can stall the 6510 in the middle of an instruction and the 6522 runs in step with the CPU. The NES goes furthest: each bus cycle is split around the access (two PPU dots before, one after), and the interrupt lines reach the CPU one cycle late, which is how the 6502 polls them before the last cycle of an instruction – enough for blargg's dot-exact vertical blank and NMI tests.
 
 ## Machines
 

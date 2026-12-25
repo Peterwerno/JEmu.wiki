@@ -4,7 +4,7 @@
 mvn test
 ```
 
-runs all unit tests (about 300; JUnit 5). They run headless – the machines are driven without any window.
+runs all unit tests (about 310; JUnit 5). They run headless – the machines are driven without any window.
 
 ## Tests that need ROMs
 
@@ -20,13 +20,15 @@ The processor cores are checked against public test suites. These are not in the
 | TST8080, 8080PRE, CPUTEST, 8080EXM | [superzazu/8080](https://github.com/superzazu/8080) (`cpu_tests`) | `-Djemu.8080tests=../8080tests` | `I8080SuiteTest` |
 | Klaus Dormann's functional test (6502) | [Klaus2m5/6502_65C02_functional_tests](https://github.com/Klaus2m5/6502_65C02_functional_tests) | `-Djemu.6502tests=../6502tests` | `MOS6502SuiteTest` |
 | Tom Harte's single-step tests (6502) | [SingleStepTests/65x02](https://github.com/SingleStepTests/65x02) (`6502/v1`) | `-Djemu.harte=../65x02/6502/v1` | `MOS6502SuiteTest` |
+| blargg's NES tests (CPU, PPU, APU, MMC3) | [christopherpow/nes-test-roms](https://github.com/christopherpow/nes-test-roms) | `-Djemu.nestests=../nes-test-roms` | `NesSuiteTest` |
 
 ```
 mvn test -Djemu.zex=../z80tests -Djemu.8080tests=../8080tests \
-         -Djemu.6502tests=../6502tests -Djemu.harte=../65x02/6502/v1
+         -Djemu.6502tests=../6502tests -Djemu.harte=../65x02/6502/v1 \
+         -Djemu.nestests=../nes-test-roms
 ```
 
-Without the properties these 8 tests are skipped. ZEXALL takes about a minute at full speed, 8080EXM about 40 seconds, the single-step tests about 40 seconds.
+Without the properties these 9 tests are skipped. ZEXALL takes about a minute at full speed, 8080EXM about 40 seconds, the single-step tests about 40 seconds, the 19 NES test ROMs about 20 seconds. The NES tests report through memory: $6000 holds 0x80 while running and then the result (0 = passed), the text from $6004 says what failed.
 
 The 6809 has no such suite; it was compared instruction by instruction with another emulator's core on random programs (registers, memory writes, cycles). That comparison code stays outside the repository, because the reference is GPL.
 
